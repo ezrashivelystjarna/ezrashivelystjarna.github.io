@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>This page has moved</title>
+<script src="/forward.js"></script>
+<script>location.replace(forward(location.pathname, location.search, location.hash));</script>
+</head>
+<body>
+<p>This page has moved. If nothing happens, open <a id="go" href="https://ezrashively.com/">the new address</a>.</p>
+<script>document.getElementById("go").href = forward(location.pathname, location.search, location.hash);</script>
+</body>
+</html>
