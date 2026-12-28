@@ -4,11 +4,16 @@ const assert = require("node:assert");
 const fs = require("node:fs");
 const { forward } = require("./forward.js");
 const G = "https://gittrim.tools.ezrashively.com/", MAIN = "https://ezrashively.com/";
+const V = "https://valentine.ezrashively.com/";
 const cases = [
   ["/GitTrim/", "", "", G],
   ["/GitTrim", "", "", G],
   ["/gittrim/index.html", "?a=1&b=%20x", "#part", G + "index.html?a=1&b=%20x#part"],
   ["/GitTrim//evil.example/x", "", "", G + "evil.example/x"],
+  ["/Valentines-day-fun/", "?code=MADE-UP", "", V + "?code=MADE-UP"],
+  ["/Valentines-day-fun", "?code=MADE-UP", "#x", V + "?code=MADE-UP#x"],
+  ["/Valentines-day-fun/index.html", "?code=MADE-UP&debug", "", V + "index.html?code=MADE-UP&debug"],
+  ["/Valentines-day-fun/about.html", "", "", V + "about.html"],
   ["/GitTrimmer/", "?a=1", "#x", MAIN],
   ["/constructor/", "", "", MAIN],
   ["/__proto__/", "", "", MAIN],
